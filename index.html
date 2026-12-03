@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speed Test</title>
+<meta name="theme-color" content="#1a56db">
+<script>
+(function(){
+var D={
+ar:{brand:"the first",title:"قياس سرعة النت",go:"ابدأ القياس",again:"قياس تاني",dl:"التحميل",ul:"الرفع",ping:"زمن الاستجابة",jit:"التذبذب",ready:"جاهز",p_ping:"بقيس زمن الاستجابة…",p_down:"بقيس سرعة التحميل…",p_up:"بقيس سرعة الرفع…",p_done:"خلص القياس",p_err:"تعذّر القياس، اتأكد من الاتصال وجرّب تاني",v1:"النت بطيء. هيكفي للمراسلة وتصفح خفيف بس.",v2:"النت معقول للتصفح وفيديو بجودة عادية.",v3:"النت كويس للفيديو HD والمكالمات والألعاب.",v4:"النت ممتاز ويشيل أجهزة كتير مع بعض.",tipPing:"زمن الاستجابة عالي: قرّب من الراوتر أو استخدم سلك، لأنه بيأثر على الألعاب والمكالمات.",tipJit:"الاتصال غير ثابت: جرّب تعيد تشغيل الراوتر وتقلل الأجهزة المتصلة.",note:"القياس بيستهلك بيانات (ممكن عشرات الميجابايت).",home:"الرئيسية",credit:"تأليف المطور <b>علاء محمد</b>",langBtn:"EN"},
+en:{brand:"the first",title:"Internet speed test",go:"Start test",again:"Test again",dl:"Download",ul:"Upload",ping:"Latency",jit:"Jitter",ready:"Ready",p_ping:"Measuring latency…",p_down:"Measuring download…",p_up:"Measuring upload…",p_done:"Test complete",p_err:"Test failed. Check your connection and try again.",v1:"Slow connection. Fine for messaging and light browsing.",v2:"Decent for browsing and standard-quality video.",v3:"Good for HD video, calls and gaming.",v4:"Excellent. Handles many devices at once.",tipPing:"High latency: move closer to the router or use a cable. It hurts gaming and calls.",tipJit:"Unstable connection: try restarting the router and disconnecting idle devices.",note:"The test uses data (possibly tens of megabytes).",home:"Home",credit:"Developed by <b>Alaa Mohamed</b>",langBtn:"عربي"}};
+var S={lang:"ar",theme:"light"};
+try{S.lang=localStorage.getItem("st_lang")||"ar";S.theme=localStorage.getItem("st_theme")||"light"}catch(e){}
+function t(k){return (D[S.lang]&&D[S.lang][k])||D.ar[k]||k}
+function apply(){
+ var h=document.documentElement;h.lang=S.lang;h.dir=S.lang==="ar"?"rtl":"ltr";h.setAttribute("data-theme",S.theme);
+ var m=document.querySelector("meta[name=theme-color]");if(m)m.content=S.theme==="dark"?"#0a1024":"#1a56db";
+ if(!document.body)return;
+ document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t(e.getAttribute("data-i18n"))});
+ document.querySelectorAll("[data-i18n-html]").forEach(function(e){e.innerHTML=t(e.getAttribute("data-i18n-html"))});
+ var l=document.getElementById("langBtn"),b=document.getElementById("themeBtn");
+ if(l)l.textContent=t("langBtn");if(b)b.textContent=S.theme==="dark"?"☀":"☾";
+ window.dispatchEvent(new Event("langchange"));
+}
+function save(){try{localStorage.setItem("st_lang",S.lang);localStorage.setItem("st_theme",S.theme)}catch(e){}}
+window.i18n={t:t};
+apply();
+document.addEventListener("DOMContentLoaded",function(){
+ apply();
+ document.getElementById("langBtn").onclick=function(){S.lang=S.lang==="ar"?"en":"ar";save();apply()};
+ document.getElementById("themeBtn").onclick=function(){S.theme=S.theme==="dark"?"light":"dark";save();apply()};
+});
+})();
+</script>
+<style>
+:root{--bg:#fff;--card:#fff;--blue:#1a56db;--line:#d6e0f5;--muted:#5b6b8c;--pale:#eef3ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html[data-theme=dark]{--bg:#0a1024;--card:#101a3a;--blue:#7aa8ff;--line:#26335f;--muted:#9fb0d6;--pale:#16224d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--blue);font-family:"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:56px 20px 40px;text-align:center}
+.tools{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:12px;display:flex;gap:8px;z-index:5}
+.tools button{height:42px;min-width:42px;padding:0 14px;border-radius:21px;border:2px solid var(--line);background:var(--card);color:var(--blue);font-size:16px;font-weight:700;cursor:pointer}
+.brand{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);inset-inline-start:16px;font-family:Georgia,serif;font-size:20px;font-weight:700;color:var(--blue);text-decoration:none;direction:ltr}
+h1{font-size:clamp(26px,7vw,38px);margin:8px 0 18px}
+.gauge{position:relative;width:min(300px,86%);margin:0 auto}
+svg{width:100%;display:block}
+.track{fill:none;stroke:var(--line);stroke-width:16;stroke-linecap:round}
+#arc{fill:none;stroke:var(--blue);stroke-width:16;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .25s}
+.num{position:absolute;inset:auto 0 6px 0}
+#val{font-size:clamp(44px,13vw,64px);font-weight:700;line-height:1;direction:ltr}
+.unit{font-size:15px;color:var(--muted);direction:ltr}
+#phase{min-height:24px;margin:10px 0 18px;color:var(--muted)}
+#go{background:var(--blue);color:#fff;border:0;border-radius:14px;padding:14px 38px;font-size:18px;font-weight:700;cursor:pointer;transition:transform .15s}
+html[data-theme=dark] #go{background:#2f6df0}
+#go:active{transform:scale(.97)}#go:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 8px}
+.c{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px}
+.c small{display:block;color:var(--muted);margin-bottom:4px}
+.c b{font-size:28px;direction:ltr;display:inline-block}
+.c i{font-style:normal;color:var(--muted);font-size:13px;margin-inline-start:4px;direction:ltr;display:inline-block}
+#verdict{margin:16px 0 0;line-height:1.8;min-height:50px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.credit{margin-top:26px;font-size:14px;color:var(--muted)}.credit b{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tools"><button id="langBtn" aria-label="Language">EN</button><button id="themeBtn" aria-label="Theme">☾</button></div>
+<main>
+<h1 data-i18n="title">قياس سرعة النت</h1>
+<div class="gauge">
+ <svg viewBox="0 0 240 130" aria-hidden="true"><path class="track" d="M20 120 A100 100 0 0 1 220 120"/><path id="arc" d="M20 120 A100 100 0 0 1 220 120"/></svg>
+ <div class="num"><div id="val">0</div><div class="unit">Mbps</div></div>
+</div>
+<div id="phase" data-i18n="ready">جاهز</div>
+<button id="go" data-i18n="go">ابدأ القياس</button>
+<div class="grid">
+ <div class="c"><small data-i18n="dl">التحميل</small><b id="dl">—</b><i>Mbps</i></div>
+ <div class="c"><small data-i18n="ul">الرفع</small><b id="ul">—</b><i>Mbps</i></div>
+ <div class="c"><small data-i18n="ping">زمن الاستجابة</small><b id="ping">—</b><i>ms</i></div>
+ <div class="c"><small data-i18n="jit">التذبذب</small><b id="jit">—</b><i>ms</i></div>
+</div>
+<p id="verdict"></p>
+<p class="note" data-i18n="note"></p>
+<footer class="credit" data-i18n-html="credit"></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),t=k=>window.i18n.t(k),BASE='https://speed.cloudflare.com';
+let running=false,phaseKey='ready',vKeys=[];
+function setGauge(v){const p=Math.min(1,Math.log10(v+1)/3);$('arc').style.strokeDashoffset=314.16*(1-p);$('val').textContent=v<10?v.toFixed(1):Math.round(v)}
+const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
+function phase(k){phaseKey=k;$('phase').textContent=t(k)}
+function showVerdict(){$('verdict').textContent=vKeys.map(t).join(' ')}
+window.addEventListener('langchange',()=>{$('phase').textContent=t(phaseKey);showVerdict();if(!running&&phaseKey==='p_done')$('go').textContent=t('again')});
+async function ping(){const a=[];for(let i=0;i<11;i++){const s=performance.now();try{await fetch(BASE+'/__down?bytes=0&r='+Math.random(),{cache:'no-store'});if(i)a.push(performance.now()-s)}catch(e){}}
+ if(!a.length)throw new Error('ping');const m=[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];let j=0;for(let i=1;i<a.length;i++)j+=Math.abs(a[i]-a[i-1]);return{ping:m,jitter:j/Math.max(1,a.length-1)}}
+async function down(ms=8000){
+ const ac=new AbortController();let bytes=0,t1=0,b0=0,final=0;const t0=performance.now();
+ const loop=async()=>{while(!ac.signal.aborted){try{const r=await fetch(BASE+'/__down?bytes=25000000&r='+Math.random(),{cache:'no-store',signal:ac.signal});const rd=r.body.getReader();for(;;){const x=await rd.read();if(x.done)break;bytes+=x.value.length}}catch(e){if(ac.signal.aborted)return;await new Promise(r=>setTimeout(r,300))}}};
+ for(let i=0;i<4;i++)loop();
+ await new Promise(res=>{const iv=setInterval(()=>{const now=performance.now(),el=now-t0;
+  if(!t1&&el>1200){t1=now;b0=bytes}
+  if(t1){final=(bytes-b0)*8/(now-t1)/1000;setGauge(final)}else setGauge(bytes*8/el/1000);
+  if(el>=ms){clearInterval(iv);ac.abort();res()}},150)});
+ return final}
+function up(ms=6000){return new Promise(res=>{
+ const n=3,cur=new Array(n).fill(0),xs=[],data=new Blob([new Uint8Array(4e6)]);let done=0,stop=false,t1=0,b0=0,final=0;const t0=performance.now();
+ const send=i=>{if(stop)return;const x=new XMLHttpRequest();xs.push(x);x.open('POST',BASE+'/__up');x.upload.onprogress=e=>{cur[i]=e.loaded};x.onload=()=>{done+=cur[i];cur[i]=0;send(i)};x.onerror=()=>{};x.send(data)};
+ for(let i=0;i<n;i++)send(i);
+ const iv=setInterval(()=>{const now=performance.now(),el=now-t0,tot=done+cur.reduce((a,b)=>a+b,0);
+  if(!t1&&el>1200){t1=now;b0=tot}
+  if(t1){final=(tot-b0)*8/(now-t1)/1000;setGauge(final)}else setGauge(tot*8/el/1000);
+  if(el>=ms){stop=true;clearInterval(iv);xs.forEach(x=>{try{x.abort()}catch(e){}});res(final)}},150)})}
+$('go').onclick=async()=>{
+ if(running)return;running=true;$('go').disabled=true;vKeys=[];showVerdict();['dl','ul','ping','jit'].forEach(k=>$(k).textContent='—');setGauge(0);
+ try{
+  phase('p_ping');const p=await ping();$('ping').textContent=Math.round(p.ping);$('jit').textContent=Math.round(p.jitter);
+  phase('p_down');const d=await down();$('dl').textContent=fmt(d);setGauge(d);
+  phase('p_up');const u=await up();$('ul').textContent=u>0?fmt(u):'—';setGauge(d);
+  phase('p_done');
+  vKeys=[d<5?'v1':d<25?'v2':d<100?'v3':'v4'];if(p.ping>100)vKeys.push('tipPing');if(p.jitter>30)vKeys.push('tipJit');showVerdict();
+ }catch(e){phase('p_err')}
+ running=false;$('go').disabled=false;$('go').textContent=t('again');
+};
+</script>
+</body>
+</html>
